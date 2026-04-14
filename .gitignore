@@ -1,0 +1,30 @@
+# Directories
+output/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Binary and generated files
+chromelevator/*.bin
+chromelevator/*.exe
+*.db
+*.log
+*.zip
+*.tar.gz
+*.sqlite
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Credential and secret files
+*.env
+*.pem
+*.key
+config.json
+secret*
+password*

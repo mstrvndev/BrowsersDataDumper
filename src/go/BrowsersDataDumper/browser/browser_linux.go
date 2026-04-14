@@ -1,0 +1,79 @@
+//go:build linux
+
+package browser
+
+import (
+	"mstrvn.dev/BrowsersDataDumper/crypto/keyretriever"
+	"mstrvn.dev/BrowsersDataDumper/types"
+)
+
+func platformBrowsers() []types.BrowserConfig {
+	return []types.BrowserConfig{
+		{
+			Key:         "chrome",
+			Name:        chromeName,
+			Kind:        types.Chromium,
+			Storage:     "Chrome Safe Storage",
+			UserDataDir: homeDir + "/.config/google-chrome",
+		},
+		{
+			Key:         "edge",
+			Name:        edgeName,
+			Kind:        types.Chromium,
+			Storage:     "Chromium Safe Storage",
+			UserDataDir: homeDir + "/.config/microsoft-edge",
+		},
+		{
+			Key:         "chromium",
+			Name:        chromiumName,
+			Kind:        types.Chromium,
+			Storage:     "Chromium Safe Storage",
+			UserDataDir: homeDir + "/.config/chromium",
+		},
+		{
+			Key:         "chrome-beta",
+			Name:        chromeBetaName,
+			Kind:        types.Chromium,
+			Storage:     "Chrome Safe Storage",
+			UserDataDir: homeDir + "/.config/google-chrome-beta",
+		},
+		{
+			Key:         "opera",
+			Name:        operaName,
+			Kind:        types.ChromiumOpera,
+			Storage:     "Chromium Safe Storage",
+			UserDataDir: homeDir + "/.config/opera",
+		},
+		{
+			Key:         "vivaldi",
+			Name:        vivaldiName,
+			Kind:        types.Chromium,
+			Storage:     "Chrome Safe Storage",
+			UserDataDir: homeDir + "/.config/vivaldi",
+		},
+		{
+			Key:         "brave",
+			Name:        braveName,
+			Kind:        types.Chromium,
+			Storage:     "Brave Safe Storage",
+			UserDataDir: homeDir + "/.config/BraveSoftware/Brave-Browser",
+		},
+		{
+			Key:         "firefox",
+			Name:        firefoxName,
+			Kind:        types.Firefox,
+			UserDataDir: homeDir + "/.mozilla/firefox",
+		},
+	}
+}
+
+// newPlatformInjector returns a closure that injects the Chromium master-key
+// retriever chain into each Browser.
+func newPlatformInjector(_ PickOptions) func(Browser) {
+	retriever := keyretriever.DefaultRetriever()
+	return func(b Browser) {
+		if s, ok := b.(retrieverSetter); ok {
+			s.SetRetriever(retriever)
+		}
+	}
+}
